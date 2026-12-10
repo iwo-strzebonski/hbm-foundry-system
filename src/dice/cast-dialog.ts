@@ -12,6 +12,7 @@
  */
 
 import type { CastOptions } from '../logic/spell-cast';
+import { formDialog } from './form-dialog';
 
 interface SpellForDialog {
   name: string;
@@ -138,64 +139,50 @@ export async function askCastOptions(spell: SpellForDialog, actor: ActorForDialo
       </div>`);
   }
 
-  return new Promise((resolve) => {
-    new foundry.appv1.api.Dialog({
-      title: `${game.i18n.localize('HBM.spell.cast')}: ${spell.name}`,
-      content: `<form class="hbm-dialog cast-dialog">${fields.join('')}</form>`,
-      buttons: {
-        cast: {
-          icon: '<i class="fas fa-hat-wizard"></i>',
-          label: game.i18n.localize('HBM.spell.cast'),
-          callback: (html: any) => {
-            const form = (html?.jquery ? html[0] : html as HTMLElement).querySelector('form') as HTMLFormElement;
-            const fd = new foundry.applications.ux.FormDataExtended(form).object as Record<string, unknown>;
-            const opts: CastOptions = {};
-            if (fd.manaSpent != null) {
-              let spent = Number(fd.manaSpent) || baseMana;
-              if (baseMana > 0) {
-                const remainder = spent % baseMana;
-                if (remainder !== 0) {
-                  spent = Math.round(spent / baseMana) * baseMana;
-                }
-              }
-              opts.manaSpent = Math.max(baseMana, spent);
+  return formDialog({
+    title: `${game.i18n.localize('HBM.spell.cast')}: ${spell.name}`,
+    content: `<div class="hbm-dialog cast-dialog">${fields.join('')}</div>`,
+    label: game.i18n.localize('HBM.spell.cast'),
+    icon: 'fas fa-hat-wizard',
+    cancelButton: true,
+    collect: (fd) => {
+      const opts: CastOptions = {};
+        if (fd.manaSpent != null) {
+          let spent = Number(fd.manaSpent) || baseMana;
+          if (baseMana > 0) {
+            const remainder = spent % baseMana;
+            if (remainder !== 0) {
+              spent = Math.round(spent / baseMana) * baseMana;
             }
-            if (fd.zealSpent != null) opts.zealSpent = Math.max(1, Number(fd.zealSpent) || 1);
-            if (fd.bloodSpent != null) opts.bloodSpent = Math.max(baseBlood, Number(fd.bloodSpent) || baseBlood);
-            if (fd.hekateMode) opts.hekateMode = 'witch';
-            if (fd.castAsPrayer) opts.castAsPrayer = true;
-            if (fd.bypassSuperspellWarning) opts.bypassSuperspellWarning = true;
-            if (fd.bypassNonCombatBlock) opts.bypassNonCombatBlock = true;
-            const groupRaw = String(fd.groupCasters ?? '').trim();
-            if (groupRaw) opts.groupCasters = groupRaw.split(/[,\s]+/).filter(Boolean);
-            // Collect checkbox-form group casters
-            const checkedCasters: string[] = [];
-            for (const key of Object.keys(fd)) {
-              if (key.startsWith('groupCaster_') && fd[key]) {
-                const id = String(fd[key]);
-                if (id) checkedCasters.push(id);
-              }
-            }
-            if (checkedCasters.length > 0) {
-              opts.groupCasters = [...(opts.groupCasters ?? []), ...checkedCasters];
-            }
-            // Variable-success override
-            if (variants.length > 0 && fd.variantIdx != null) {
-              const idx = Number(fd.variantIdx);
-              const variant = variants[idx];
-              if (variant) opts.requiredOverride = variant.successes;
-            }
-            resolve(opts);
-          },
-        },
-        cancel: {
-          icon: '<i class="fas fa-times"></i>',
-          label: game.i18n.localize('HBM.ui.cancel') ?? 'Anuluj',
-          callback: () => resolve(null),
-        },
-      },
-      default: 'cast',
-      close: () => resolve(null),
-    }).render(true);
+          }
+          opts.manaSpent = Math.max(baseMana, spent);
+        }
+        if (fd.zealSpent != null) opts.zealSpent = Math.max(1, Number(fd.zealSpent) || 1);
+        if (fd.bloodSpent != null) opts.bloodSpent = Math.max(baseBlood, Number(fd.bloodSpent) || baseBlood);
+        if (fd.hekateMode) opts.hekateMode = 'witch';
+        if (fd.castAsPrayer) opts.castAsPrayer = true;
+        if (fd.bypassSuperspellWarning) opts.bypassSuperspellWarning = true;
+        if (fd.bypassNonCombatBlock) opts.bypassNonCombatBlock = true;
+        const groupRaw = String(fd.groupCasters ?? '').trim();
+        if (groupRaw) opts.groupCasters = groupRaw.split(/[,\s]+/).filter(Boolean);
+        // Collect checkbox-form group casters
+        const checkedCasters: string[] = [];
+        for (const key of Object.keys(fd)) {
+          if (key.startsWith('groupCaster_') && fd[key]) {
+            const id = String(fd[key]);
+            if (id) checkedCasters.push(id);
+          }
+        }
+        if (checkedCasters.length > 0) {
+          opts.groupCasters = [...(opts.groupCasters ?? []), ...checkedCasters];
+        }
+        // Variable-success override
+        if (variants.length > 0 && fd.variantIdx != null) {
+          const idx = Number(fd.variantIdx);
+          const variant = variants[idx];
+          if (variant) opts.requiredOverride = variant.successes;
+        }
+        return opts;
+    },
   });
 }

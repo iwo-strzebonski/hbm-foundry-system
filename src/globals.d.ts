@@ -112,19 +112,6 @@ declare namespace foundry {
   }
   /** v12-compat layer, always available in v13 */
   namespace appv1 {
-    namespace api {
-      class Dialog {
-        constructor(data: {
-          title: string;
-          content: string;
-          buttons: Record<string, { icon?: string; label: string; callback?: (html: any) => void }>;
-          default: string;
-          close?: () => void;
-          render?: (html: any) => void;
-        });
-        render(force?: boolean): this;
-      }
-    }
     namespace sheets {
       class ActorSheet { [key: string]: any; }
       class ItemSheet  { [key: string]: any; }

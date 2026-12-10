@@ -1,9 +1,10 @@
 /**
  * Interactive dialogs for TS roll configuration and spell mana input.
- * Uses the v12-compat foundry.appv1.api.Dialog which is always available in v13.
+ * Built on DialogV2 via `formDialog` (see form-dialog.ts).
  */
 
 import { TS_DEFAULT_REQUIRED, TS_DEFAULT_THRESHOLD, AttributeKey } from '../constants';
+import { formDialog } from './form-dialog';
 
 export interface RollDialogResult {
   pool: number;
@@ -23,11 +24,10 @@ export async function askRollParams(initial: {
   const t = initial.threshold ?? TS_DEFAULT_THRESHOLD;
   const y = initial.required ?? TS_DEFAULT_REQUIRED;
 
-  return new Promise((resolve) => {
-    new foundry.appv1.api.Dialog({
-      title: game.i18n.localize('HBM.roll.configTitle'),
-      content: `
-        <form class="hbm-dialog">
+  return formDialog({
+    title: game.i18n.localize('HBM.roll.configTitle'),
+    content: `
+        <div class="hbm-dialog">
           <p class="hint">${game.i18n.localize('HBM.roll.pool')}: <strong>${initial.pool}</strong></p>
           <div class="form-group">
             <label>${game.i18n.localize('HBM.roll.threshold')} (2–6)</label>
@@ -41,27 +41,18 @@ export async function askRollParams(initial: {
             <label>${game.i18n.localize('HBM.roll.modifier')}</label>
             <input type="number" name="modifier" value="0"/>
           </div>
-        </form>`,
-      buttons: {
-        roll: {
-          icon: '<i class="fas fa-dice-d6"></i>',
-          label: game.i18n.localize('HBM.roll.roll'),
-          callback: (html: any) => {
-            const form = (html?.jquery ? html[0] : html as HTMLElement).querySelector('form') as HTMLFormElement;
-            const fd = new foundry.applications.ux.FormDataExtended(form).object as Record<string, unknown>;
-            resolve({
-              pool:      initial.pool,
-              threshold: Math.min(6, Math.max(2, Number(fd['threshold']) || t)),
-              required:  Math.min(10, Math.max(1, Number(fd['required'])  || y)),
-              modifier:  Number(fd['modifier']) || 0,
-              flavor:    initial.flavor,
-            });
-          },
-        },
-      },
-      default: 'roll',
-      close: () => resolve(null),
-    }).render(true);
+        </div>`,
+    label: game.i18n.localize('HBM.roll.roll'),
+    icon: 'fas fa-dice-d6',
+    collect: (fd) => {
+      return {
+        pool:      initial.pool,
+        threshold: Math.min(6, Math.max(2, Number(fd['threshold']) || t)),
+        required:  Math.min(10, Math.max(1, Number(fd['required'])  || y)),
+        modifier:  Number(fd['modifier']) || 0,
+        flavor:    initial.flavor,
+      };
+    },
   });
 }
 
@@ -123,11 +114,10 @@ export async function askSkillRollParams(initial: {
       <p class="hint">${game.i18n.localize('HBM.roll.talentHint')}</p>
     </fieldset>`;
 
-  return new Promise((resolve) => {
-    new foundry.appv1.api.Dialog({
-      title: game.i18n.localize('HBM.roll.configTitle'),
-      content: `
-        <form class="hbm-dialog skill-roll-dialog">
+  return formDialog({
+    title: game.i18n.localize('HBM.roll.configTitle'),
+    content: `
+        <div class="hbm-dialog skill-roll-dialog">
           <p class="hint">${esc(initial.skillLabel)} &mdash; ${game.i18n.localize('HBM.roll.pool')}:
             <strong class="pool-preview">${poolFor(initial.defaultAttribute)}</strong></p>
           <div class="form-group">
@@ -147,42 +137,32 @@ export async function askSkillRollParams(initial: {
             <input type="number" name="modifier" value="0"/>
           </div>
           ${talentBlock}
-        </form>`,
-      render: (html: any) => {
-        const root = (html?.jquery ? html[0] : html) as HTMLElement;
-        const select = root.querySelector<HTMLSelectElement>('select[name="attribute"]');
-        const preview = root.querySelector<HTMLElement>('.pool-preview');
-        select?.addEventListener('change', () => {
-          select.dataset.attr = select.value;
-          if (preview) preview.textContent = String(poolFor(select.value));
-        });
-      },
-      buttons: {
-        roll: {
-          icon: '<i class="fas fa-dice-d6"></i>',
-          label: game.i18n.localize('HBM.roll.roll'),
-          callback: (html: any) => {
-            const form = (html?.jquery ? html[0] : html as HTMLElement).querySelector('form') as HTMLFormElement;
-            const fd = new foundry.applications.ux.FormDataExtended(form).object as Record<string, unknown>;
-            const attribute = (initial.attributes.some((a) => a.key === fd['attribute'])
-              ? fd['attribute']
-              : initial.defaultAttribute) as AttributeKey;
-            const talentId = String(fd['talentId'] ?? '');
-            const talent = initial.talents.find((x) => x.id === talentId);
-            resolve({
-              pool:      poolFor(attribute),
-              attribute,
-              threshold: Math.min(6, Math.max(2, Number(fd['threshold']) || t)),
-              required:  Math.min(10, Math.max(1, Number(fd['required'])  || y)),
-              modifier:  Number(fd['modifier']) || 0,
-              talent:    talent ? { id: talent.id, name: talent.name } : undefined,
-            });
-          },
-        },
-      },
-      default: 'roll',
-      close: () => resolve(null),
-    }).render(true);
+        </div>`,
+    label: game.i18n.localize('HBM.roll.roll'),
+    icon: 'fas fa-dice-d6',
+    onRender: (root) => {
+      const select = root.querySelector<HTMLSelectElement>('select[name="attribute"]');
+      const preview = root.querySelector<HTMLElement>('.pool-preview');
+      select?.addEventListener('change', () => {
+        select.dataset.attr = select.value;
+        if (preview) preview.textContent = String(poolFor(select.value));
+      });
+    },
+    collect: (fd) => {
+      const attribute = (initial.attributes.some((a) => a.key === fd['attribute'])
+        ? fd['attribute']
+        : initial.defaultAttribute) as AttributeKey;
+      const talentId = String(fd['talentId'] ?? '');
+      const talent = initial.talents.find((x) => x.id === talentId);
+      return {
+        pool:      poolFor(attribute),
+        attribute,
+        threshold: Math.min(6, Math.max(2, Number(fd['threshold']) || t)),
+        required:  Math.min(10, Math.max(1, Number(fd['required'])  || y)),
+        modifier:  Number(fd['modifier']) || 0,
+        talent:    talent ? { id: talent.id, name: talent.name } : undefined,
+      };
+    },
   });
 }
 
@@ -198,11 +178,10 @@ export async function askManaSpent(
     ? `<em class="warn"> &mdash; ${game.i18n.localize('HBM.spellCast.overcastWarning')}</em>`
     : '';
 
-  return new Promise((resolve) => {
-    new foundry.appv1.api.Dialog({
-      title: `${game.i18n.localize('HBM.spell.cast')}: ${spell.name}`,
-      content: `
-        <form class="hbm-dialog">
+  return formDialog({
+    title: `${game.i18n.localize('HBM.spell.cast')}: ${spell.name}`,
+    content: `
+        <div class="hbm-dialog">
           <div class="form-group">
             <label>${game.i18n.localize('HBM.spellCast.manaSpent')}</label>
             <input type="number" name="manaSpent" value="${base}" min="${base}" max="${current}"/>
@@ -213,20 +192,11 @@ export async function askManaSpent(
             ${game.i18n.localize('HBM.resources.maxManaPerSpell')}: <strong>${maxPerSpell}</strong>
             ${overcastHint}
           </p>
-        </form>`,
-      buttons: {
-        cast: {
-          icon: '<i class="fas fa-hat-wizard"></i>',
-          label: game.i18n.localize('HBM.spell.cast'),
-          callback: (html: any) => {
-            const form = (html?.jquery ? html[0] : html as HTMLElement).querySelector('form') as HTMLFormElement;
-            const fd = new foundry.applications.ux.FormDataExtended(form).object as Record<string, unknown>;
-            resolve(Math.max(base, Math.min(current, Number(fd['manaSpent']) || base)));
-          },
-        },
-      },
-      default: 'cast',
-      close: () => resolve(null),
-    }).render(true);
+        </div>`,
+    label: game.i18n.localize('HBM.spell.cast'),
+    icon: 'fas fa-hat-wizard',
+    collect: (fd) => {
+            return Math.max(base, Math.min(current, Number(fd['manaSpent']) || base));
+    },
   });
 }
