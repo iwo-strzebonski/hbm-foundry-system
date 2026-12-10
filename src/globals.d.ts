@@ -120,6 +120,7 @@ declare namespace foundry {
           buttons: Record<string, { icon?: string; label: string; callback?: (html: any) => void }>;
           default: string;
           close?: () => void;
+          render?: (html: any) => void;
         });
         render(force?: boolean): this;
       }

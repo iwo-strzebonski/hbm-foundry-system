@@ -20,8 +20,8 @@
   /* attribute colour coding */
   --hbm-body-color:   #6b2222;
   --hbm-mind-color:   #1f4f7a;
-  --hbm-spirit-color: #4b2277;
-  --hbm-reflex-color: #1f6b3a;
+  --hbm-soul-color:   #6b3aa0;
+  --hbm-magic-color:  #0f7b86;
 }
 
 /* Dark theme overrides */
@@ -36,6 +36,11 @@
   --hbm-success:      #32b232;
   --hbm-failure:      #b23232;
   --hbm-card-bg:      rgba(0, 0, 0, 0.4);
+
+  --hbm-body-color:   #c75a5a;
+  --hbm-mind-color:   #4f93d1;
+  --hbm-soul-color:   #a374d9;
+  --hbm-magic-color:  #3cc0cc;
 }
 
 /* ── Base sheet shell ───────────────────────────────────────────────────── */
@@ -181,8 +186,36 @@
 /* Colour-code by attribute */
 .hbm .attribute[data-attr='body']   { border-top-color: var(--hbm-body-color); }
 .hbm .attribute[data-attr='mind']   { border-top-color: var(--hbm-mind-color); }
-.hbm .attribute[data-attr='spirit'] { border-top-color: var(--hbm-spirit-color); }
-.hbm .attribute[data-attr='reflex'] { border-top-color: var(--hbm-reflex-color); }
+.hbm .attribute[data-attr='soul']   { border-top-color: var(--hbm-soul-color); }
+.hbm .attribute[data-attr='magic']  { border-top-color: var(--hbm-magic-color); }
+
+/* Colour-code skills by their attribute (also drives dialog selects) */
+.hbm .skill,
+.hbm-dialog .attr-select {
+  --attr-color: var(--hbm-border);
+  border-left: 4px solid var(--attr-color);
+}
+.hbm .skill { padding-left: 0.4rem; }
+.hbm .skill[data-attr='body'],   .hbm-dialog .attr-select[data-attr='body']   { --attr-color: var(--hbm-body-color); }
+.hbm .skill[data-attr='mind'],   .hbm-dialog .attr-select[data-attr='mind']   { --attr-color: var(--hbm-mind-color); }
+.hbm .skill[data-attr='soul'],   .hbm-dialog .attr-select[data-attr='soul']   { --attr-color: var(--hbm-soul-color); }
+.hbm .skill[data-attr='magic'],  .hbm-dialog .attr-select[data-attr='magic']  { --attr-color: var(--hbm-magic-color); }
+.hbm .skill .skill-name { color: var(--hbm-fg); }
+.hbm .skill[data-attr] .skill-name::before {
+  content: '';
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: var(--attr-color);
+}
+
+/* ── Skill roll dialog ──────────────────────────────────────────────────── */
+.hbm-dialog .talent-picker { margin-top: 0.5rem; max-height: 14rem; overflow-y: auto; }
+.hbm-dialog .talent-option { display: block; margin: 0.25rem 0; cursor: pointer; }
+.hbm-dialog .talent-option .talent-desc { display: block; opacity: 0.75; margin-left: 1.4rem; }
+.hbm-dialog .form-group select { flex: 1; }
 
 .hbm .attribute label {
   font-weight: 700;
@@ -1005,3 +1038,29 @@
 }
 
 
+
+/* ── NPC attribute colour coding (beats the .npc shorthand border) ──────── */
+.hbm.npc .attributes-grid .attribute { border-top-width: 3px; }
+.hbm.npc .attributes-grid .attribute[data-attr='body']  { border-top-color: var(--hbm-body-color); }
+.hbm.npc .attributes-grid .attribute[data-attr='mind']  { border-top-color: var(--hbm-mind-color); }
+.hbm.npc .attributes-grid .attribute[data-attr='soul']  { border-top-color: var(--hbm-soul-color); }
+.hbm.npc .attributes-grid .attribute[data-attr='magic'] { border-top-color: var(--hbm-magic-color); }
+
+/* ── Item sheets: header stays put, body scrolls (small screens) ────────── */
+.hbm.sheet.item .window-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.hbm.sheet.item .window-content > [data-application-part='body'],
+.hbm.item-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.5rem 0.75rem;
+  scrollbar-gutter: stable;
+}
+.hbm.item-body .row label { min-width: 0; }
+.hbm.item-body .row input[type='text'] { max-width: 100%; }

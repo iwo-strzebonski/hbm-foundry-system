@@ -24,7 +24,7 @@ export interface ActorLike {
   };
 }
 
-function getAttributeValue(actor: ActorLike, key: AttributeKey): number {
+export function getAttributeValue(actor: ActorLike, key: AttributeKey): number {
   const a = actor.system.attributes[key];
   if (key === 'magic' && a) {
     if ('dicePool' in a && typeof a.dicePool === 'number') {

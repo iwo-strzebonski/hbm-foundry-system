@@ -6,11 +6,12 @@
 import { rollSkill, rollAttribute, rollInitiative } from '../dice/macros';
 import { castSpell } from '../logic/spell-cast';
 import { askRollParams } from '../dice/roll-dialog';
+import { promptAndRollSkill } from '../dice/skill-roll';
 import { askCastOptions } from '../dice/cast-dialog';
 import { askApplyDamage } from '../dice/damage-dialog';
 import { applyDamage } from '../logic/damage';
 import { rest } from '../logic/rest';
-import { ATTRIBUTES, AttributeKey, SKILL_KEYS, getMagicPowerEntry } from '../constants';
+import { ATTRIBUTES, AttributeKey, SKILL_KEYS, SKILLS, getMagicPowerEntry } from '../constants';
 import { showMoneyConverter } from './money-converter-dialog';
 
 const { ActorSheetV2 } = foundry.applications.sheets as unknown as {
@@ -113,6 +114,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
     const skills = SKILL_KEYS.map(key => ({
       key,
+      attr: sys.skills?.[key]?.defaultAttribute ?? SKILLS[key] ?? 'mind',
+      attrLabel: game.i18n.localize(`HBM.attributes.${sys.skills?.[key]?.defaultAttribute ?? SKILLS[key] ?? 'mind'}`),
       value: sys.skills?.[key]?.value ?? 0,
       label: game.i18n.localize(`HBM.skills.${key}`)
     }));
@@ -290,25 +293,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const skillKey = target.dataset.skill;
     if (!skillKey) return;
     const actor = (this as unknown as { actor: any }).actor;
-
-    // Determine default pool so the dialog can show it
-    const skill = actor.system.skills?.[skillKey];
-    const attrKey = (skill?.defaultAttribute ?? 'body') as AttributeKey;
-    const attr = actor.system.attributes[attrKey];
-    const attrVal = (attrKey === 'magic' && attr)
-      ? (attr.dicePool ?? getMagicPowerEntry(attr.actual ?? attr.value ?? 0).dicePool)
-      : (attr?.value ?? 0);
-    const pool = attrVal + (skill?.value ?? 0);
-
-    const params = await askRollParams({ pool, flavor: game.i18n.format('HBM.roll.rollSkill', { skill: game.i18n.localize(`HBM.skills.${skillKey}`) }) });
-    if (!params) return;
-
-    await rollSkill(actor, skillKey, {
-      threshold: params.threshold,
-      required: params.required,
-      modifier: params.modifier,
-      flavor: params.flavor,
-    });
+    await promptAndRollSkill(actor, skillKey);
   }
 
   static async _onRollAttribute(this: CharacterSheet, _event: PointerEvent, target: HTMLElement) {

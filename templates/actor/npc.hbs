@@ -21,7 +21,7 @@
     <div class="sheet-body">
         <section class="attributes-grid">
         {{#each attributes as |attr|}}
-            <div class="attribute">
+            <div class="attribute" data-attr="{{attr.key}}">
                 <label>{{attr.label}}</label>
                 {{#if (eq attr.key 'magic')}}
                 <select name="system.attributes.magic.value" style="width: 4rem; text-align: center; border: none; border-bottom: 1px solid var(--hbm-border); background: transparent; color: var(--hbm-fg);">
@@ -112,8 +112,8 @@
             <legend>{{localize 'HBM.ui.tabs.skills'}}</legend>
             <div class="skills-grid">
                 {{#each skills as |sk|}}
-                <div class="skill">
-                    <span class="skill-name">{{sk.label}}</span>
+                <div class="skill" data-attr="{{sk.attr}}">
+                    <span class="skill-name" title="{{sk.attrLabel}}">{{sk.label}}</span>
                     <input type="number" name="system.skills.{{sk.key}}.value" value="{{sk.value}}" min="0" max="8" />
                     <button type="button" class="roll-btn" data-action="rollSkill" data-skill="{{sk.key}}"
                         title="{{localize 'HBM.roll.roll'}}">⚂</button>

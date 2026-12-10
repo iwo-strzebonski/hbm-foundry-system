@@ -246,8 +246,8 @@
         <section class="tab-panel {{#if (eq tabGroups.primary 'skills')}}active{{/if}}" data-tab="skills">
             <div class="skills-grid">
                 {{#each skills as |sk|}}
-                <div class="skill">
-                    <span class="skill-name">{{sk.label}}</span>
+                <div class="skill" data-attr="{{sk.attr}}">
+                    <span class="skill-name" title="{{sk.attrLabel}}">{{sk.label}}</span>
                     <input type="number" name="system.skills.{{sk.key}}.value" value="{{sk.value}}" min="0" max="8" />
                     <button type="button" class="roll-btn" data-action="rollSkill" data-skill="{{sk.key}}"
                         title="{{localize 'HBM.roll.roll'}}">⚂</button>

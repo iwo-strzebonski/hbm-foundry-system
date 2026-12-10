@@ -18,7 +18,57 @@ import {
   TS_DEFAULT_REQUIRED,
 } from '../constants';
 
+export const RANGE_KINDS = ['self', 'touch', 'distance', 'special'] as const;
+
+/**
+ * Accept both the current spell layout and the legacy one, so spells already
+ * embedded on actors keep working without being re-added:
+ *   range: "10 m"            -> { kind, value, unit, text }
+ *   targets                  -> target
+ *   overcastOptions[].description / manaPerStep -> text / cost
+ *   areaOfEffect: null       -> default point AoE
+ */
+export function migrateSpellSource(source: Record<string, any>): Record<string, any> {
+  if (typeof source.range === 'string') {
+    const text = source.range.trim();
+    const m = text.match(/^(\d+)\s*(m|km)\b/i);
+    source.range = m
+      ? { kind: 'distance', value: Number(m[1]), unit: m[2]!.toLowerCase(), text: '' }
+      : /^(na siebie|self|osobi)/i.test(text)
+        ? { kind: 'self' }
+        : /^(dotyk|touch)/i.test(text)
+          ? { kind: 'touch' }
+          : { kind: 'special', text };
+  } else if (source.range === null) {
+    delete source.range;
+  }
+  if (source.range && typeof source.range === 'object') {
+    if (source.range.value == null) delete source.range.value;
+    if (source.range.unit == null) delete source.range.unit;
+    if (source.range.text == null) delete source.range.text;
+  }
+  if ('targets' in source) {
+    if (!source.target && typeof source.targets === 'string') source.target = source.targets;
+    delete source.targets;
+  }
+  if (source.areaOfEffect === null) delete source.areaOfEffect;
+  if (Array.isArray(source.overcastOptions)) {
+    source.overcastOptions = source.overcastOptions.map((o: any) => {
+      if (!o || typeof o !== 'object') return { text: String(o ?? '') };
+      const out: Record<string, unknown> = { ...o };
+      if ('description' in out) { out.text ??= out.description; delete out.description; }
+      if ('manaPerStep' in out) { out.cost ??= out.manaPerStep; delete out.manaPerStep; }
+      return out;
+    });
+  }
+  return source;
+}
+
 export class SpellData extends foundry.abstract.TypeDataModel {
+  static migrateData(source: Record<string, any>) {
+    return (foundry.abstract.TypeDataModel as any).migrateData.call(this, migrateSpellSource(source));
+  }
+
   static defineSchema() {
     const f = fields();
     return {
@@ -51,8 +101,13 @@ export class SpellData extends foundry.abstract.TypeDataModel {
       castingTime: makeStringField('1 akcja'),
       castingTimeRounds: makeIntField(0, { min: 0 }),
       castingTimeMinutes: makeIntField(0, { min: 0 }),
-      range: makeStringField(''),
-      targets: makeStringField(''),
+      range: new f.SchemaField({
+        kind: makeStringField('special', { blank: false, choices: RANGE_KINDS as unknown as readonly string[] }),
+        value: makeIntField(0, { min: 0 }),
+        unit: makeStringField('m'),
+        text: makeStringField(''),
+      }),
+      target: makeStringField(''),
       duration: makeStringField(''),
       areaOfEffect: new f.SchemaField({
         shape: makeStringField('point', { blank: false, choices: AOE_SHAPES as unknown as readonly string[] }),
@@ -63,7 +118,7 @@ export class SpellData extends foundry.abstract.TypeDataModel {
 
       // Damage
       damageBase: makeStringField(''),
-      damageType: makeStringField('magical', { blank: false, choices: SPELL_DAMAGE_TYPES as unknown as readonly string[] }),
+      damageType: makeStringField('', { blank: true, choices: SPELL_DAMAGE_TYPES as unknown as readonly string[] }),
       ignoresArmor: makeBoolField(false),
 
       // Status effects on hit
@@ -86,8 +141,9 @@ export class SpellData extends foundry.abstract.TypeDataModel {
 
       // Overcast - structured
       overcastOptions: makeArrayField(new f.SchemaField({
-        description: makeStringField(''),
-        manaPerStep: makeIntField(1, { min: 0 }),
+        text: makeStringField(''),
+        repeatable: makeBoolField(false),
+        cost: makeIntField(0, { min: 0 }),
       })),
 
       // Reactive triggers

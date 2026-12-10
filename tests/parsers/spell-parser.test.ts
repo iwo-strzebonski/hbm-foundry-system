@@ -14,21 +14,25 @@ describe('spell-parser', () => {
     expect(mm.name).toBe('Magiczny Pocisk');
     expect(s.sourceBook).toBe('ksiega-magii');
     expect(s.castingTime).toBe('Instant');
-    expect(s.range).toBe('15 m');
-    expect(s.targets).toBe('1');
+    expect(s.range).toMatchObject({ kind: 'distance', value: 15, unit: 'm' });
+    expect(s.target).toBe('1');
     expect(s.damageBase).toBe('magicalAbilities/2');
     expect(s.damageType).toBe('magical');
     expect(s.difficulty).toEqual({ threshold: 4, successes: 1 });
-    expect(s.overcastOptions).toEqual([{ description: '+1 punkt Obrażeń (najwyżej dwa Poziomy Nadczarowania)', manaPerStep: 1 }]);
+    expect(s.overcastOptions).toHaveLength(1);
+    expect(s.overcastOptions[0]).toMatchObject({ repeatable: false, cost: 0 });
+    expect(s.overcastOptions[0].text).toMatch(/^\+1 punkt Obrażeń/);
     expect(s).not.toHaveProperty('circle');
 
     for (const d of docs) {
       const sys = d.system as any;
       // No object leaks into string fields (the "[object Object]" bug).
-      for (const k of ['range', 'targets', 'duration', 'castingTime', 'damageBase']) {
+      for (const k of ['target', 'duration', 'castingTime', 'damageBase']) {
         expect(typeof sys[k], `${d.id}.${k}`).toBe('string');
       }
-      for (const o of sys.overcastOptions) expect(o.description, d.id).toBeTruthy();
+      expect(typeof sys.range, `${d.id}.range`).toBe('object');
+      expect(['self', 'touch', 'distance', 'special'], d.id).toContain(sys.range.kind);
+      for (const o of sys.overcastOptions) expect(o.text, d.id).toBeTruthy();
       expect(SOURCE_BOOKS as readonly string[], d.id).toContain(sys.sourceBook);
     }
   });

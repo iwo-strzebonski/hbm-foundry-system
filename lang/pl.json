@@ -128,6 +128,8 @@
       "overcasting": "Nadczarowanie",
       "overcastOptions": "Opcje Nadczarowania",
       "overcastDesc": "Opis efektu",
+      "rangeKind": {"self": "Na siebie", "touch": "Dotyk", "distance": "Dystans", "special": "Specjalny"},
+      "overcastRepeatable": "Można powtarzać",
       "description": "Opis",
       "higherCircles": "Na wyższych kręgach",
       "complexityLevel": "Poziom Skomplikowania",
@@ -379,7 +381,11 @@
       "attributeOverride": "Atrybut (zmiana)",
       "configTitle": "Konfiguracja rzutu TS",
       "blocked": "Nie można wykonać rzutu: {reason}",
-      "thresholdAdjusted": "Trudność zmodyfikowana stanami"
+      "thresholdAdjusted": "Trudność zmodyfikowana stanami",
+      "talent": "Talent",
+      "talentsMatching": "Talenty, które mogą pasować",
+      "noTalent": "Bez talentu",
+      "talentHint": "Dopasowane po nazwie umiejętności w opisie talentu. Bonusowe kości dodaj w polu Modyfikator."
     },
     "spellCast": {
       "title": "Rzucanie zaklęcia",

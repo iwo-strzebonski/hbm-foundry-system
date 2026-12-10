@@ -128,6 +128,8 @@
       "overcasting": "Overcasting",
       "overcastOptions": "Overcast Options",
       "overcastDesc": "Effect description",
+      "rangeKind": {"self": "Self", "touch": "Touch", "distance": "Distance", "special": "Special"},
+      "overcastRepeatable": "Can be repeated",
       "description": "Description",
       "higherCircles": "At higher circles",
       "complexityLevel": "Complexity Level",
@@ -359,7 +361,11 @@
       "attributeOverride": "Attribute (override)",
       "configTitle": "TS Roll Configuration",
       "blocked": "Cannot roll: {reason}",
-      "thresholdAdjusted": "Threshold modified by conditions"
+      "thresholdAdjusted": "Threshold modified by conditions",
+      "talent": "Talent",
+      "talentsMatching": "Talents that might apply",
+      "noTalent": "No talent",
+      "talentHint": "Matched by name in the talent text. Apply any bonus dice via Modifier."
     },
     "spellCast": {
       "title": "Casting spell",
