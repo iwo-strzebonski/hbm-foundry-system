@@ -2,31 +2,40 @@
   "label": "Weapons",
   "entries": {
     "Łuk Klasyczny": {
-      "name": "Classic Bow"
+      "name": "Classic Bow",
+      "description": "<p>* **Rodzaj rany:** kłute</p>"
     },
     "Łuk Bloczkowy": {
-      "name": "Compound Bow"
+      "name": "Compound Bow",
+      "description": "<p>* **Rodzaj rany:** kłute</p>"
     },
     "Sztylet": {
-      "name": "Dagger"
+      "name": "Dagger",
+      "description": "<p>* **Rodzaj rany:** kłute, sieczne (sztylet kłuje i tnie - liczy się jako oba)</p>"
     },
     "Łuk Elfi": {
-      "name": "Elven Bow"
+      "name": "Elven Bow",
+      "description": "<p>* **Rodzaj rany:** kłute</p>"
     },
     "Broń jednoręczna lub półtoraręczna": {
-      "name": "One Handed Or Bastard Weapon"
+      "name": "One Handed Or Bastard Weapon",
+      "description": "<p>* **Rodzaj rany:** sieczne, kłute, obuchowe (zależnie od konkretnej broni - wybierz przy jej wyborze)</p>"
     },
     "Laska Quarterstaff": {
-      "name": "Quarterstaff"
+      "name": "Quarterstaff",
+      "description": "<p>* **Rodzaj rany:** obuchowe</p>"
     },
     "Włócznia": {
-      "name": "Spear"
+      "name": "Spear",
+      "description": "<p>* **Rodzaj rany:** kłute</p>"
     },
     "Broń dwuręczna": {
-      "name": "Two Handed Weapon"
+      "name": "Two Handed Weapon",
+      "description": "<p>* **Rodzaj rany:** sieczne, kłute, obuchowe (zależnie od konkretnej broni - wybierz przy jej wyborze)</p>"
     },
     "Bicz": {
-      "name": "Whip"
+      "name": "Whip",
+      "description": "<p>* **Rodzaj rany:** sieczne</p>"
     }
   }
 }

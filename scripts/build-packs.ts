@@ -25,7 +25,7 @@ import { parseGear } from './parsers/gear-parser';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const systemRoot = resolve(__dirname, '..');
-const repoRoot = resolve(systemRoot, '..', '..');
+const repoRoot = process.env.HBM_REPO_ROOT ? resolve(process.env.HBM_REPO_ROOT) : resolve(systemRoot, '..', '..');
 const packsSrcDir = resolve(systemRoot, 'packs-src');
 const packsOutDir = resolve(systemRoot, 'packs');
 

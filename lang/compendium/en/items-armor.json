@@ -3,7 +3,7 @@
   "entries": {
     "Pancerz Ciężki": {
       "name": "Heavy Armor",
-      "description": "<p>* **Armor Points:** 3\r\n* **Requirements:** Body >= 4</p>"
+      "description": "<p>* **Armor Points:** 3\r\n* **Requirements:** Body >= 4\r\n* **Ruch:** Szybkość noszącego jest mniejsza o 2 m.\r\n* **Skradanie:** Testy Skradania się są trudniejsze o jeden Stopień, a Noisy pancerz zdradza Twoją obecność każdemu, kto nasłuchuje.\r\n* **Rzucanie zaklęć:** -3 kości w Teście Magic i +2 do kosztu Many każdego zaklęcia (znosi Talent Pancerz Wiary)</p>"
     },
     "Pancerz Lekki": {
       "name": "Light Armor",
@@ -11,11 +11,11 @@
     },
     "Pancerz Średni": {
       "name": "Medium Armor",
-      "description": "<p>* **Armor Points:** 2\r\n* **Requirements:** Body >= 2</p>"
+      "description": "<p>* **Armor Points:** 2\r\n* **Requirements:** Body >= 2\r\n* **Rzucanie zaklęć:** -1 kość w Teście Magic (znosi Talent Pancerz Wiary)</p>"
     },
     "Tarcza": {
       "name": "Shield",
-      "description": "<p>A shield, when used, increases the owner's Defense by one step.</p>"
+      "description": "<p>A shield, when used, increases the owner's Defense by one step.\r\n\r\n* **Rzucanie zaklęć:** -1 kość w Teście Magic. Rzucanie wymaga gestów, a jedna ręka zajęta tarczą nie może ich wykonać swobodnie. Kara sumuje się z karą od noszonego pancerza, a Talent Pancerz Wiary jej nie znosi.</p>"
     }
   }
 }
