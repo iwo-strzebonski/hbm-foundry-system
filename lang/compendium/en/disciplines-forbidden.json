@@ -2,23 +2,19 @@
   "label": "Forbidden Disciplines",
   "entries": {
     "Magia Otchłani - Magia Aspektów": {
-      "name": "AbyssAspects",
-      "description": "Magic Otchłani to zakazana i niezwykle niebezpieczna dyscyplina magii czerpiąca moc bezpośrednio z Otchłani - pramaterii chaosu i nicości. Pozwala na łamanie praw rzeczywistości, manipulację czasem, przestrzenią i istnieniem, ale zawsze niesie ryzyko skażenia i szaleństwa."
+      "name": "AbyssAspects"
     },
     "Magia Otchłani - Pierwotna Magia": {
-      "name": "AbyssPrimal",
-      "description": "Magic Otchłani to zakazana i niezwykle niebezpieczna dyscyplina magii czerpiąca moc bezpośrednio z Otchłani - pramaterii chaosu i nicości. Pozwala na łamanie praw rzeczywistości, manipulację czasem, przestrzenią i istnieniem, ale zawsze niesie ryzyko skażenia i szaleństwa."
+      "name": "AbyssPrimal"
     },
     "Magia Krwi": {
-      "name": "Blood Magic",
-      "description": "Zasady Magii Krwi można znaleźć w dokumencie [04. Arcanum Sanguinis](../rules/04.%20Arcanum%20Sanguinis.md)."
+      "name": "Blood Magic"
     },
     "Magia Szkarłatu": {
       "name": "Crimson"
     },
     "Dzika Wiedźmia Magia": {
-      "name": "Wild Witch Magic",
-      "description": "Dzika magia wiedźm jest antytezą uporządkowanej, akademickiej dziedziny wiedźm-czarownic. Podczas gdy czarownice działają w ramach rygorystycznych, wręcz matematycznych, procesów, rytuałów i kodeksów, dzikie wiedźmy czerpią moc z pierwotnych źródeł, opierając swoje działania na intuicji, instynkcie i bezpośredniej więzi z naturą oraz pradawnymi siłami. Magic ta jest surowa, często niestabilna i nieprzewidywalna; jej opanowanie wymaga zarówno talentu, jak i odwagi."
+      "name": "Wild Witch Magic"
     },
     "Magia Otchłani": {
       "name": "Abyss Magic"
