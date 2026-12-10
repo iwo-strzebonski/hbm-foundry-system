@@ -10,9 +10,13 @@ import yaml from 'js-yaml';
  * optional keys can simply be left out. `toSystem()` expands it into the
  * (partly nested) Foundry `SpellData` shape.
  */
+/** Vault spelling -> system identifier (the runic discipline's id is `runes`). */
+const SCHOOL_ALIASES: Record<string, string> = { runic: 'runes' };
+const canonicalSchool = (s: string): string => SCHOOL_ALIASES[s] ?? s;
+
 const SpellNoteSchema = z.object({
   castingMode: z.enum(['standard', 'sacred', 'witch', 'blood']),
-  school: z.string(),
+  school: z.string().transform(canonicalSchool),
   deity: z.string().default(''),
   sourceBook: z.string(),
   manaCost: z.number().int().min(0),
@@ -30,7 +34,7 @@ const SpellNoteSchema = z.object({
   symbols: z.array(z.string()).default([]),
   requiresRace: z.array(z.string()).default([]),
   requiresTalent: z.array(z.string()).default([]),
-  requiresDiscipline: z.array(z.string()).default([]),
+  requiresDiscipline: z.array(z.string().transform(canonicalSchool)).default([]),
   castingTime: z.coerce.string().default('Instant'),
   range: z.coerce.string().default(''),
   targets: z.coerce.string().default(''),

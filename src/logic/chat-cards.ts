@@ -11,6 +11,8 @@
 import { applyDamage } from './damage';
 import type { SpellDamageProfile } from './rules';
 import { CONDITIONS } from './conditions';
+import { executePenalty } from './spell-cast';
+import type { PenaltyJob } from './spell-cast';
 
 declare const Hooks: any;
 declare const fromUuid: <T = unknown>(uuid: string) => Promise<T | null>;
@@ -28,6 +30,12 @@ export function registerChatCardHooks(): void {
         void onApplyStatus(btn);
       });
     });
+    root.querySelectorAll<HTMLElement>('button.hbm-action[data-action="hbm-penalty"]').forEach((btn) => {
+      btn.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        void onRollPenalty(btn as HTMLButtonElement);
+      });
+    });
     root.querySelectorAll<HTMLElement>('button.hbm-action[data-action="hbm-apply-damage"]').forEach((btn) => {
       btn.addEventListener('click', (ev) => {
         ev.preventDefault();
@@ -35,6 +43,20 @@ export function registerChatCardHooks(): void {
       });
     });
   });
+}
+
+/** GM clicked "roll penalty" on a whispered prompt (settings: penalty mode = prompt). */
+async function onRollPenalty(btn: HTMLButtonElement): Promise<void> {
+  if (!game.user?.isGM) return;
+  const actor = await fromUuid<any>(btn.dataset.actorUuid ?? '');
+  const n = Number(btn.dataset.n);
+  if (!actor || !(n > 0)) return;
+  btn.disabled = true; // one roll per prompt
+  const job: PenaltyJob =
+    btn.dataset.kind === 'incompetence'
+      ? { kind: 'incompetence', n, baseCost: Number(btn.dataset.baseCost ?? 0) }
+      : { kind: 'exhaustion', n };
+  await executePenalty(actor, job);
 }
 
 async function onApplyStatus(btn: HTMLElement): Promise<void> {

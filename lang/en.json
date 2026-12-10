@@ -3,6 +3,13 @@
     "system": {
       "name": "Homebrew Magic: RPG v3"
     },
+    "settings": {
+      "incompetencePenalty": { "name": "Failed overcast: Incompetence Penalty", "hint": "What happens when an overcast (nadczarowanie) test fails: roll Kara za Nieudolność at once, whisper the GM a button, or skip it.", "auto": "Roll automatically", "prompt": "Ask the GM (chat button)", "off": "Never" },
+      "manaExhaustion": { "name": "Borrowed mana: Mana Exhaustion", "hint": "What happens when a caster borrows mana from tomorrow: roll Wyczerpanie Many at once, whisper the GM a button, or skip it.", "auto": "Roll automatically", "prompt": "Ask the GM (chat button)", "off": "Never" },
+      "playersCanBypassCastRules": { "name": "Players may bypass cast rules", "hint": "Show the \"bypass superspell warning / non-combat block\" boxes in the cast dialog to players too. When off, only the GM sees them." },
+      "maxBreathers": { "name": "Breathers between Long Rests", "hint": "How many Odetchnięcia a character can take between two Długie Odpoczynki (rules default: 2)." },
+      "whisperTableRolls": { "name": "Whisper table rolls to the GM", "hint": "Dary Otchłani, Kara Mistrza Losu and Kara za Nieudolność macros post privately to the GM instead of publicly." }
+    },
     "actor": {
       "character": "Character",
       "npc": "NPC / Creature"
@@ -377,6 +384,8 @@
       "bloodSpent": "Blood spent",
       "hekateMode": "Hekate mode (Sacred + Witch hybrid)",
       "groupCasters": "Group caster IDs",
+      "penaltyPromptIncompetence": "Roll Incompetence Penalty ({n}d6)",
+      "penaltyPromptExhaustion": "Roll Mana Exhaustion ({n}d6)",
       "bypassSuperspell": "Bypass superspell warning",
       "bypassNonCombatBlock": "Bypass non-combat block",
       "cast": "Cast",

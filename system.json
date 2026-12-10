@@ -2,9 +2,9 @@
   "id": "hbm-rpg-v3",
   "title": "Homebrew Magic: RPG v3",
   "description": "System Foundry VTT dla Homebrew Magic: Role Playing Game v3 - autorska gra fabularna z mechaniką puli kości d6 (TS - Trudność:Sukcesy).",
-  "version": "1.5.3",
+  "version": "1.6.0",
   "manifest": "https://vtt-content.octoturge.com/packages/system/hbm-rpg-v3.json",
-  "download": "https://vtt-content.octoturge.com/packages/system/hbm-rpg-v3-v1.5.3.zip",
+  "download": "https://vtt-content.octoturge.com/packages/system/hbm-rpg-v3-v1.6.0.zip",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
@@ -439,6 +439,6 @@
   "primaryTokenAttribute": "attributes.health",
   "secondaryTokenAttribute": "attributes.mana",
   "license": "LICENSE.txt",
-  "url": "https://github.com/iwo-strzebonski/hbm-books",
+  "url": "https://git.octoturge.com/octoturge/homebrew-magic-rpg",
   "background": "systems/hbm-rpg-v3/assets/background.webp"
 }

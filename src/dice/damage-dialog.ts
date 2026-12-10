@@ -6,6 +6,7 @@
 
 import { ApplyDamageOptions } from '../logic/damage';
 import { DamageType } from '../constants';
+import { formDialog } from './form-dialog';
 
 interface ActorLike { name: string; system: any }
 
@@ -14,11 +15,10 @@ export async function askApplyDamage(actor: ActorLike, presetAmount = 0): Promis
   const ms = actor.system?.attributes?.magicalShield?.value ?? 0;
   const pa = actor.system?.attributes?.physicalArmor?.value ?? 0;
 
-  return new Promise((resolve) => {
-    new foundry.appv1.api.Dialog({
-      title: `${game.i18n.localize('HBM.damage.title')} - ${actor.name}`,
-      content: `
-        <form class="hbm-dialog">
+  return formDialog({
+    title: `${game.i18n.localize('HBM.damage.title')} - ${actor.name}`,
+    content: `
+        <div class="hbm-dialog">
           <div class="form-group">
             <label>${game.i18n.localize('HBM.damage.amount')}</label>
             <input type="number" name="amount" value="${presetAmount}" min="0"/>
@@ -48,27 +48,18 @@ export async function askApplyDamage(actor: ActorLike, presetAmount = 0): Promis
           <div class="form-group">
             <label><input type="checkbox" name="damageArmor"/> ${game.i18n.localize('HBM.damage.damageArmor')}</label>
           </div>
-        </form>`,
-      buttons: {
-        apply: {
-          icon: '<i class="fas fa-burst"></i>',
-          label: game.i18n.localize('HBM.damage.apply'),
-          callback: (html: any) => {
-            const form = (html?.jquery ? html[0] : html as HTMLElement).querySelector('form') as HTMLFormElement;
-            const fd = new foundry.applications.ux.FormDataExtended(form).object as Record<string, unknown>;
-            resolve({
-              amount: Math.max(0, Number(fd['amount']) || 0),
-              type: (fd['type'] as DamageType) ?? 'physical',
-              ignoreMagicalArmor: Boolean(fd['ignoreMagicalArmor']),
-              ignoreMagicalShield: Boolean(fd['ignoreMagicalShield']),
-              ignorePhysicalArmor: Boolean(fd['ignorePhysicalArmor']),
-              damageArmor: Boolean(fd['damageArmor']),
-            });
-          },
-        },
-      },
-      default: 'apply',
-      close: () => resolve(null),
-    }).render(true);
+        </div>`,
+    label: game.i18n.localize('HBM.damage.apply'),
+    icon: 'fas fa-burst',
+    collect: (fd) => {
+      return {
+          amount: Math.max(0, Number(fd['amount']) || 0),
+          type: (fd['type'] as DamageType) ?? 'physical',
+          ignoreMagicalArmor: Boolean(fd['ignoreMagicalArmor']),
+          ignoreMagicalShield: Boolean(fd['ignoreMagicalShield']),
+          ignorePhysicalArmor: Boolean(fd['ignorePhysicalArmor']),
+          damageArmor: Boolean(fd['damageArmor']),
+        };
+    },
   });
 }

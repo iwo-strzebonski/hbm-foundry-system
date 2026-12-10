@@ -1,14 +1,23 @@
 {
   "label": "HbM Macros",
   "entries": {
+    "Dary Otchłani": {
+      "name": "Abyss Gifts"
+    },
     "Nałóż Przypadłość": {
       "name": "Apply Condition"
     },
     "Test Atrybutu": {
       "name": "Attribute Check"
     },
+    "Kara Mistrza Losu": {
+      "name": "Fate Punishment"
+    },
     "Pomocnik Rzucania Grupowego": {
       "name": "Group Cast Helper"
+    },
+    "Kara za Nieudolność": {
+      "name": "Incompetence Penalty"
     },
     "Długi Odpoczynek": {
       "name": "Long Rest"
