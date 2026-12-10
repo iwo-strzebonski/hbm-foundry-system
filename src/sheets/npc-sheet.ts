@@ -1,11 +1,13 @@
 import { rollSkill, rollAttribute, rollInitiative } from '../dice/macros';
 import { askRollParams } from '../dice/roll-dialog';
+import { promptAndRollSkill } from '../dice/skill-roll';
+import { getAttributeValue } from '../dice/macros';
 import { askApplyDamage } from '../dice/damage-dialog';
 import { askCastOptions } from '../dice/cast-dialog';
 import { applyDamage } from '../logic/damage';
 import { castSpell } from '../logic/spell-cast';
 import { HbmTSRoll } from '../dice/ts-roll';
-import { ATTRIBUTES, AttributeKey, SKILL_KEYS, TS_DEFAULT_REQUIRED, TS_DEFAULT_THRESHOLD, getMagicPowerEntry } from '../constants';
+import { ATTRIBUTES, AttributeKey, SKILL_KEYS, SKILLS, TS_DEFAULT_REQUIRED, TS_DEFAULT_THRESHOLD, getMagicPowerEntry } from '../constants';
 import { showMoneyConverter } from './money-converter-dialog';
 
 const { ActorSheetV2 } = foundry.applications.sheets as unknown as {
@@ -71,12 +73,18 @@ export class NpcSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         value: attrObj?.value ?? 0,
         actual: actualVal,
         actualLabel,
+        dicePool: key === 'magic'
+          ? (attrObj?.dicePool ?? getMagicPowerEntry(actualVal).dicePool)
+          : (attrObj?.value ?? 0),
         label: game.i18n.localize(`HBM.attributes.${key}`)
       };
     });
 
     const skills = SKILL_KEYS.map(key => ({
       key,
+      attr: sys.skills?.[key]?.defaultAttribute ?? SKILLS[key] ?? 'mind',
+      attrLabel: game.i18n.localize(`HBM.attributes.${sys.skills?.[key]?.defaultAttribute ?? SKILLS[key] ?? 'mind'}`),
+      total: getAttributeValue(actor as any, (sys.skills?.[key]?.defaultAttribute ?? SKILLS[key] ?? 'mind') as AttributeKey) + (sys.skills?.[key]?.value ?? 0),
       value: sys.skills?.[key]?.value ?? 0,
       label: game.i18n.localize(`HBM.skills.${key}`)
     }));
@@ -160,28 +168,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const skillKey = target.dataset.skill;
     if (!skillKey) return;
     const actor = (this as unknown as { actor: any }).actor;
-
-    // Determine default pool so the dialog can show it
-    const skill = actor.system.skills?.[skillKey];
-    const attrKey = (skill?.defaultAttribute ?? 'body') as AttributeKey;
-    const attr = actor.system.attributes[attrKey];
-    const attrVal = (attrKey === 'magic' && attr)
-      ? ((attr as any).dicePool ?? getMagicPowerEntry((attr as any).actual ?? attr.value ?? 0).dicePool)
-      : (attr?.value ?? 0);
-    const pool = attrVal + (skill?.value ?? 0);
-
-    const params = await askRollParams({
-      pool,
-      flavor: game.i18n.format('HBM.roll.rollSkill', { skill: game.i18n.localize(`HBM.skills.${skillKey}`) })
-    });
-    if (!params) return;
-
-    await rollSkill(actor, skillKey, {
-      threshold: params.threshold,
-      required: params.required,
-      modifier: params.modifier,
-      flavor: params.flavor,
-    });
+    await promptAndRollSkill(actor, skillKey);
   }
 
   static async _onRollAttribute(this: NpcSheet, _event: PointerEvent, target: HTMLElement) {

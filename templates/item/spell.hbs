@@ -92,10 +92,22 @@
         </div>
         <div class="row">
             <label>{{localize 'HBM.spell.range'}}:
-                <input type="text" name="system.range" value="{{system.range}}" />
+                <select name="system.range.kind">
+                    <option value="self"     {{#if (eq system.range.kind 'self')}}selected{{/if}}>{{localize 'HBM.spell.rangeKind.self'}}</option>
+                    <option value="touch"    {{#if (eq system.range.kind 'touch')}}selected{{/if}}>{{localize 'HBM.spell.rangeKind.touch'}}</option>
+                    <option value="distance" {{#if (eq system.range.kind 'distance')}}selected{{/if}}>{{localize 'HBM.spell.rangeKind.distance'}}</option>
+                    <option value="special"  {{#if (eq system.range.kind 'special')}}selected{{/if}}>{{localize 'HBM.spell.rangeKind.special'}}</option>
+                </select>
+                {{#if (eq system.range.kind 'distance')}}
+                <input type="number" name="system.range.value" value="{{system.range.value}}" min="0" style="width:4.5rem" />
+                <input type="text" name="system.range.unit" value="{{system.range.unit}}" style="width:3rem" />
+                {{/if}}
+                {{#if (eq system.range.kind 'special')}}
+                <input type="text" name="system.range.text" value="{{system.range.text}}" />
+                {{/if}}
             </label>
             <label>{{localize 'HBM.spell.targets'}}:
-                <input type="text" name="system.targets" value="{{system.targets}}" />
+                <input type="text" name="system.target" value="{{system.target}}" />
             </label>
             <label>{{localize 'HBM.spell.duration'}}:
                 <input type="text" name="system.duration" value="{{system.duration}}" />
@@ -150,6 +162,7 @@
             </label>
             <label>{{localize 'HBM.spell.damageType'}}:
                 <select name="system.damageType">
+                    <option value="" {{#unless system.damageType}}selected{{/unless}}>-</option>
                     {{#each @root.choices.damageTypes as |label key|}}
                     <option value="{{key}}" {{#if (eq ../system.damageType key)}}selected{{/if}}>{{label}}</option>
                     {{/each}}
@@ -217,13 +230,14 @@
         <legend>{{localize 'HBM.spell.overcastOptions'}}</legend>
         {{#each system.overcastOptions as |opt i|}}
         <div class="array-row overcast-row">
-            <input type="text"   name="system.overcastOptions.{{i}}.description" value="{{opt.description}}" placeholder="{{localize 'HBM.spell.overcastDesc'}}" />
-            <input type="number" name="system.overcastOptions.{{i}}.manaPerStep" value="{{opt.manaPerStep}}" min="0" />
+            <input type="text"   name="system.overcastOptions.{{i}}.text" value="{{opt.text}}" placeholder="{{localize 'HBM.spell.overcastDesc'}}" />
+            <label class="checkbox-label" title="{{localize 'HBM.spell.overcastRepeatable'}}"><input type="checkbox" name="system.overcastOptions.{{i}}.repeatable" {{#if opt.repeatable}}checked{{/if}}/> &#x21BB;</label>
+            <input type="number" name="system.overcastOptions.{{i}}.cost" value="{{opt.cost}}" min="0" />
             <button type="button" data-action="removeArrayEntry" data-path="system.overcastOptions" data-index="{{i}}">✕</button>
         </div>
         {{/each}}
         <button type="button" data-action="addArrayEntry" data-path="system.overcastOptions"
-                data-template='{"description":"","manaPerStep":1}'>+ {{localize 'HBM.ui.add'}}</button>
+                data-template='{"text":"","repeatable":false,"cost":0}'>+ {{localize 'HBM.ui.add'}}</button>
     </fieldset>
 
     <fieldset>

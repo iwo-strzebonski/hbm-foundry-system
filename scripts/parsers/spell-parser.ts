@@ -2,7 +2,7 @@ import { resolve, basename } from 'node:path';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { z } from 'zod';
 import type { ParsedDoc, ParserContext, ParserFn, SourceBookId } from './types';
-import { slugify } from './helpers';
+import { slugify, parseRange } from './helpers';
 import yaml from 'js-yaml';
 
 /**
@@ -88,12 +88,12 @@ function toSystem(n: SpellNote): Record<string, unknown> {
     castingTime: n.castingTime,
     castingTimeRounds: time.rounds,
     castingTimeMinutes: time.minutes,
-    range: n.range,
-    targets: n.targets,
+    range: { value: 0, unit: 'm', text: '', ...parseRange(n.range) },
+    target: n.targets,
     duration: n.duration,
     areaOfEffect: deriveAreaOfEffect(n.targets),
     damageBase: n.damageBase,
-    damageType: n.damageType || 'magical',
+    damageType: n.damageBase ? (n.damageType || 'magical') : '',
     ignoresArmor: n.ignoresArmor,
     statusEffects: n.statusEffects,
     saveAttribute: n.saveAttribute,
@@ -103,7 +103,7 @@ function toSystem(n: SpellNote): Record<string, unknown> {
     requiresGroupCast: n.requiresGroupCast,
     minCasters: n.minCasters,
     nonCombatOnly: n.nonCombatOnly,
-    overcastOptions: n.overcast.map((description) => ({ description, manaPerStep: 1 })),
+    overcastOptions: n.overcast.map((text) => ({ text, repeatable: false, cost: 0 })),
     triggers: n.triggers,
     complexityLevel: n.complexityLevel,
   };
