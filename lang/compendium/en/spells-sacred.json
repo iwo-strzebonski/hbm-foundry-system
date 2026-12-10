@@ -19,7 +19,7 @@
     },
     "Przebudzenie": {
       "name": "Awakening",
-      "description": "Postać zmienia się w wybrane zwierzę. Postać przemienia się z powrotem w swoją oryginalną formę, jeżeli czas zaklęcia upłynie, zdecyduje się na to z własnej woli, lub jeżeli forma, którą Postać przyjęła, straci wszystkie punkty Żywotności. Statystyki zwierząt znajdują się w Bestiariuszu."
+      "description": "Bogini Łowów zsyła Ci zwierzęcą postać. Przy rzucaniu wybierz **jedno zwierzę z [Bestiariusza](../../../rules/06.%20Bestiariusz.md)** (rozdział Zwierzęta) i zmień się w nie na czas trwania zaklęcia.\n\n**W postaci zwierzęcia:**\n* przyjmujesz **Body, Żywotność, Pancerz, Szybkość, atak i cechy** zwierzęcia. Twoja Żywotność sprzed przemiany zostaje odłożona na bok i wraca z Tobą;\n* do Testów opartych na Ciele (Walka Wręcz, Refleks, Atletyka, Skradanie się) używasz Atrybutu Body **zwierzęcia** i własnych rang Umiejętności. Atrybuty Mind i Soul oraz Zapał zachowujesz;\n* nie możesz rzucać zaklęć, mówić ani używać przedmiotów. Rozumiesz mowę i możesz porozumiewać się ze zwierzętami swojego gatunku. Ekwipunek zlewa się z ciałem i wraca z Tobą.\n\nPrzemiana kończy się, gdy czas upłynie, gdy zdecydujesz się wrócić (Akcja Natychmiastowa) lub gdy Żywotność formy spadnie do 0. Nadwyżka obrażeń nie przechodzi na Twoją prawdziwą postać."
     },
     "Piękno Bogini": {
       "name": "Beauty Of The Goddess",
@@ -27,7 +27,7 @@
     },
     "Ostrze Dawida": {
       "name": "Blade Of David",
-      "description": "Dzięki świętej inkantacji, rzucający może zamienić (oddane dobrowolnie lub własne) pióro anioła w ostrze o tej samej długości (od sztyletu po krótki miecz).\r\n\r\nOstrze jest bronią Tnącą Magiczną zadającą S+1 obrażeń i utrzymuje się przez 3 rundy. Po tym czasie ostrze traci swoje właściwości i zamienia się w pozbawione magii pióro. Takiego pióra nie można użyć ponownie jako składnika tego zaklęcia."
+      "description": "Dzięki świętej inkantacji, rzucający może zamienić (oddane dobrowolnie lub własne) pióro anioła w ostrze o tej samej długości (od sztyletu po krótki miecz).\n\nOstrze jest bronią Tnącą Magiczną zadającą S+1 obrażeń i utrzymuje się przez 3 rundy. Po tym czasie ostrze traci swoje właściwości i zamienia się w pozbawione magii pióro. Takiego pióra nie można użyć ponownie jako składnika tego zaklęcia."
     },
     "Więź Serc": {
       "name": "Bond Of Hearts",
@@ -35,7 +35,7 @@
     },
     "Pomost": {
       "name": "Bridge",
-      "description": "Wybrana część ciała zamienia się w zwierzęcy odpowiednik. Wraz z Mistrzem Gry należy ustalić efekt, który ta zmiana daje."
+      "description": "Wybrana część Twojego ciała na chwilę zamienia się w zwierzęcy odpowiednik. Przy rzucaniu wybierz jedną z poniższych zmian:\r\n\r\n| Część ciała | Efekt |\r\n|---|---|\r\n| **Dłonie** (pazury lub szpony) | Twoje ataki wręcz bez broni zadają 1+S Obrażeń siecznych. |\r\n| **Nogi** (łapy drapieżnika lub kopyta) | Twoja Szybkość rośnie o 4 m i ignorujesz kary za Teren Trudny. |\r\n| **Oczy** (oczy drapieżnika lub ptaka) | Widzisz w ciemności i dostajesz +2 kości do Testów Spostrzegawczości opartych na wzroku. |\r\n| **Nos i uszy** (zmysły drapieżnika) | Dostajesz +2 kości do Testów Spostrzegawczości opartych na węchu i słuchu oraz do tropienia. |\r\n| **Skóra** (futro, łuski lub gruba skóra) | Twój Pancerz rośnie o 1 (maksymalnie do 3). |\r\n\r\nZa zgodą Mistrza Gry możesz wybrać inną część ciała, jeżeli efekt ma podobną siłę. Zaklęcie nie wymaga wolnej ręki i nie przeszkadza w rzucaniu innych zaklęć, ale nie można go łączyć z Przebudzeniem."
     },
     "Błyskawice Łańcuchowe": {
       "name": "Chain Lightning",
@@ -51,19 +51,19 @@
     },
     "Klątwa Hekate": {
       "name": "Curse Of Hekate",
-      "description": "Wybrany obszar pokrywa się fioletowymi płomieniami, które znacznie osłabiają wszystkich niewiernych magów.\r\n\r\nOsoby w polu muszą wykonać udany Test na Magic (Determinacja) 4:S, gdzie liczba wymaganych sukcesów (S) jest równa liczbie wyrzuconych przez maga sukcesów. W wypadku niepowodzenia postać wykonuje wszystkie Testy związane z Umiejętnością Zdolności Magiczne z jedną kością mniej oraz jest Przerażona do końca trwania zaklęcia."
+      "description": "Wybrany obszar pokrywa się fioletowymi płomieniami, które znacznie osłabiają wszystkich niewiernych magów.\n\nOsoby w polu muszą wykonać udany Test na Magic (Determinacja) 4:S, gdzie liczba wymaganych sukcesów (S) jest równa liczbie wyrzuconych przez maga sukcesów. W wypadku niepowodzenia postać wykonuje wszystkie Testy związane z Umiejętnością Zdolności Magiczne z jedną kością mniej oraz jest Przerażona do końca trwania zaklęcia."
     },
     "Boska Celność": {
       "name": "Divine Accuracy",
-      "description": "Bogini Łowów błogosławi wybraną osobę, ułatwiając jej celowanie. Do końca trwania zaklęcia cel otrzymuje trzy dodatkowe kości do wszystkich Testów związanych z Umiejętnością Umiejętności Strzeleckie."
+      "description": "Bogini Łowów błogosławi wybraną osobę, ułatwiając jej celowanie. Do końca trwania zaklęcia cel otrzymuje **trzy dodatkowe kości** do wszystkich Testów opartych na Umiejętności Strzeleckie."
     },
     "Boska Sprawiedliwość": {
       "name": "Divine Justice",
-      "description": "Krótka, pełna żaru modlitwa wzywająca boską sprawiedliwość przeciwko wrogom wiary.\r\n\r\nMag kieruje boski gniew w wybrany przez siebie cel, który otrzymuje ilość obrażeń równą zaokrągloną w górę połowie wartości Zdolności Magiczne lub Oddanie maga. Jeżeli jest innowiercą, otrzymuje dodatkowe 1k6 obrażeń.\r\n\r\n---"
+      "description": "Krótka, pełna żaru modlitwa wzywająca boską sprawiedliwość przeciwko wrogom wiary.\n\nMag kieruje boski gniew w wybrany przez siebie cel, który otrzymuje ilość obrażeń równą zaokrągloną w górę połowie wartości Umiejętności Zdolności Magiczne lub Oddanie maga. Jeżeli jest innowiercą, otrzymuje dodatkowe 1k6 obrażeń.\n\n---"
     },
     "Boska Włócznia": {
       "name": "Divine Spear",
-      "description": "Bogini Łowów wręcza Ci włócznię, którą następnie możesz cisnąć we wroga.\r\n\r\nWybierz wroga w zasięgu 15 m. Cel otrzymuje tyle punktów Obrażeń, które ignorują Pancerz, ile wynosi wartość Umiejętności Zdolności Magiczne lub Oddanie Postaci. Każdy dodatkowy Sukces zwiększa zadawane Obrażenia o 1k3. Każde dwa (zamiast pięciu) punkty tych Obrażeń wyłączają jeden punkt Runicznego Pancerza celu, a przeciwko Magicznej Osłonie celu (np. Magicznej Tarczy) te same Obrażenia liczą się podwójnie.\r\n\r\nJeżeli cel nie posiadał magicznej osłony, lub Boska Włócznia właśnie ją przełamała, cel otrzymuje 1 stos statusu Naznaczony przez Artemidę-Dianę (maksymalnie 3 stosy, utrzymują się do końca walki) - łowczyni bogini naznacza zdobycz, którą już raz dosięgła.\r\n\r\nZa każdy posiadany przez cel stos tego statusu wszyscy sojusznicy atakujący ten cel rzucają jedną dodatkową kością podczas testów ataku - naznaczona przez boginię zdobycz przyciąga całą łowiecką zgraję.\r\n\r\nPonadto, ilekroć rzucająca to zaklęcie Postać trafi naznaczony cel jakimkolwiek atakiem, może poświęcić dowolną liczbę posiadanych przez cel stosów, aby zadać dodatkowe 1k3 punkty Obrażeń za każdy poświęcony stos. Obrażenia te ignorują Runiczny Pancerz, Magiczną Osłonę oraz zwykły Pancerz celu - to nie ostrze zadaje ten cios, a sama bogini poprzez swoją łowczynię. Poświęcone w ten sposób stosy znikają."
+      "description": "Bogini Łowów wręcza Ci włócznię, którą następnie możesz cisnąć we wroga.\n\nWybierz wroga w zasięgu 15 m. Cel otrzymuje tyle punktów Obrażeń, które ignorują Pancerz, ile wynosi wartość Umiejętności Zdolności Magiczne lub Oddanie Postaci. Każdy dodatkowy Sukces zwiększa zadawane Obrażenia o 1k3. Każde dwa (zamiast pięciu) punkty tych Obrażeń wyłączają jeden punkt Runicznego Pancerza celu, a przeciwko Magicznej Osłonie celu (np. Magicznej Tarczy) te same Obrażenia liczą się podwójnie.\n\nJeżeli cel nie posiadał magicznej osłony, lub Boska Włócznia właśnie ją przełamała, cel zostaje Naznaczony przez Artemidę-Dianę i otrzymuje 1 Znak bogini (maksymalnie 3 Znaki, utrzymują się do końca walki) - łowczyni bogini naznacza zdobycz, którą już raz dosięgła.\n\nZa każdy Znak, który nosi cel, wszyscy sojusznicy atakujący ten cel rzucają jedną dodatkową kością podczas testów ataku - naznaczona przez boginię zdobycz przyciąga całą łowiecką zgraję.\n\nPonadto, ilekroć rzucająca to zaklęcie Postać trafi naznaczony cel jakimkolwiek atakiem, może poświęcić dowolną liczbę Znaków, które nosi cel, aby zadać dodatkowe 1k3 punkty Obrażeń za każdy poświęcony Znak. Obrażenia te ignorują Runiczny Pancerz, Magiczną Osłonę oraz zwykły Pancerz celu - to nie ostrze zadaje ten cios, a sama bogini poprzez swoją łowczynię. Poświęcone w ten sposób Znaki znikają."
     },
     "Moc Ziemi": {
       "name": "Earth Power",
@@ -71,7 +71,7 @@
     },
     "Wyładowanie Elektrostatyczne": {
       "name": "Electrostatic Discharge",
-      "description": "Teren dookoła postaci zaczyna iskrzyć od wyładowań elektrostatycznych.\r\n\r\nWszystkie istoty w promieniu 2 m od Postaci tyle punktów Obrażeń ignorujących Pancerz, ile wynosi zaokrąglona w górę połowa wartości Umiejętności Zdolności Magiczne lub Oddanie maga, a następnie muszą wykonać Test 4:S na Wytrzymałość (Body), gdzie Sukcesy (S) wymagane do zdania Testu przez cel są równe ilości sukcesów wyrzuconych przez Postać. W wypadku nieudanego Testu cel zostaje Przewrócony."
+      "description": "Teren dookoła postaci zaczyna iskrzyć od wyładowań elektrostatycznych.\n\nWszystkie istoty w promieniu 2 m od Postaci tyle punktów Obrażeń ignorujących Pancerz, ile wynosi zaokrąglona w górę połowa wartości Umiejętności Zdolności Magiczne lub Oddanie maga, a następnie muszą wykonać Test 4:S na Wytrzymałość (Body), gdzie Sukcesy (S) wymagane do zdania Testu przez cel są równe ilości sukcesów wyrzuconych przez Postać. W wypadku nieudanego Testu cel zostaje Przewrócony."
     },
     "Fanatyczne Poświęcenie": {
       "name": "Fanatical Sacrifice",
@@ -99,11 +99,11 @@
     },
     "Chmara Insektów": {
       "name": "Insect Swarm",
-      "description": "Na wybranym obszarze pojawia się chmara insektów, obniżająca Pancerz o 1 oraz zmniejszając prędkość Ruchu o 50% wszystkim istotom znajdującym się w wybranym Obszarze.\r\n\r\n> Kelner, kelner! Milion os proszę!"
+      "description": "Na wybranym obszarze pojawia się gęsta chmara owadów, która oblepia wszystkie istoty w kwadracie. Do końca trwania zaklęcia każda istota w obszarze ma **Pancerz niższy o 1** (do minimum 0) oraz **Szybkość zmniejszoną o połowę**. Owady nie robią krzywdy, ale rozpraszają, żądlą i nie dają się zlekceważyć. Efekt działa na wszystkie istoty, także na sojuszników rzucającego, które znajdą się w obszarze.\r\n\r\n> Kelner, kelner! Milion os proszę!"
     },
     "Sąd Ostateczny": {
       "name": "Last Judgment",
-      "description": "Mag wzywa potęgę Boga-Jahwe-Jedynego, który osobiście osądza wskazanego grzesznika lub innowiercę.\r\n\r\nWybrany cel otrzymuje tyle punktów obrażeń, ile wynosi trzykrotność wartości Umiejętności Zdolności Magiczne lub Oddanie maga. Każde dwa (zamiast pięciu) punkty tych Obrażeń wyłączają jeden punkt Runicznego Pancerza celu, a przeciwko Magicznej Osłonie celu (np. Magicznej Tarczy) te same Obrażenia liczą się podwójnie.\r\n\r\nJeśli cel jest innowiercą, demonem lub nieumarłym, otrzymuje ponadto tyle punktów Obrażeń ignorujących Pancerz oraz magiczne osłony, ile wynosi połowa wartości Umiejętności Zdolności Magiczne lub Oddanie maga (zaokrąglona w górę) - boski osąd takich istot dosięga niezależnie od tego, czy ich osłona została przełamana.\r\n\r\nPonadto, jeśli cel jest innowiercą lub jest demonem bądź nieumarłym, a wartość Umiejętności Oddanie maga jest większa bądź równa wartości Atrybutu Soul, to cel natychmiast umiera. Jeśli cel jest ważną postacią, to traci tyle punktów Żywotności, ile wynosi zaokrąglona w górę."
+      "description": "Mag wzywa potęgę Boga-Jahwe-Jedynego, który osobiście osądza wskazanego grzesznika lub innowiercę.\n\nWybrany cel otrzymuje tyle punktów obrażeń, ile wynosi trzykrotność wartości Umiejętności Zdolności Magiczne lub Oddanie maga. Każde dwa (zamiast pięciu) punkty tych Obrażeń wyłączają jeden punkt Runicznego Pancerza celu, a przeciwko Magicznej Osłonie celu (np. Magicznej Tarczy) te same Obrażenia liczą się podwójnie.\n\nJeśli cel jest innowiercą, demonem lub nieumarłym, otrzymuje ponadto tyle punktów Obrażeń ignorujących Pancerz oraz magiczne osłony, ile wynosi połowa wartości Umiejętności Zdolności Magiczne lub Oddanie maga (zaokrąglona w górę) - boski osąd takich istot dosięga niezależnie od tego, czy ich osłona została przełamana.\n\nPonadto, jeśli cel jest innowiercą lub jest demonem bądź nieumarłym, a wartość Umiejętności Oddanie maga jest większa bądź równa wartości Atrybutu Soul, to cel natychmiast umiera. Jeśli cel jest ważną postacią, to traci tyle punktów Żywotności, ile wynosi połowa jego Żywotności (zaokrąglona w górę)."
     },
     "Wzmocnienie Magii": {
       "name": "Magic Empowerment",
@@ -115,7 +115,7 @@
     },
     "Kradzież Many": {
       "name": "Mana Drain",
-      "description": "Hekate spogląda krzywym wzrokiem na wskazanego przez swojego wyznawcę niewiernego, przekazując część mocy magicznej celu magowi rzucającego to zaklęcie.\r\n\r\nMag rzucający to zaklęcie natychmiast odzyskuje 1k6 punktów Many - jego Mana nie może jednak przekroczyć dziennej puli. Ponadto do końca trwania zaklęcia Maksymalny Koszt Zaklęcia maga zwiększa się o 1, zaś Maksymalny Koszt Zaklęcia celu zmniejsza się o 2."
+      "description": "Hekate spogląda krzywym wzrokiem na wskazanego przez swojego wyznawcę niewiernego, przekazując część mocy magicznej celu magowi rzucającego to zaklęcie.\n\nMag rzucający to zaklęcie natychmiast odzyskuje 1k6 punktów Many - jego Mana nie może jednak przekroczyć dziennej puli. Ponadto do końca trwania zaklęcia Maksymalny Koszt Zaklęcia maga zwiększa się o 1, zaś Maksymalny Koszt Zaklęcia celu zmniejsza się o 2."
     },
     "Modlitwa o Opiekę": {
       "name": "Prayer For Protection",
@@ -155,7 +155,7 @@
     },
     "Mądrość Salomona": {
       "name": "Wisdom Of Solomon",
-      "description": "Mag prosi o radę Boga-Jahwe-Jedynego, który dzieli się ze swoim wyznawcą fragmentem swojej mądrości.\r\n\r\nMag przez następną godzinę otrzymuje +1 kość do wszystkich testów związanych z Atrybutem Mind."
+      "description": "Mag prosi o radę Boga-Jahwe-Jedynego, który dzieli się ze swoim wyznawcą fragmentem swojej mądrości.\n\nMag przez następną godzinę otrzymuje +1 kość do wszystkich testów związanych z Atrybutem Mind."
     },
     "Gniew Matki Ziemi": {
       "name": "Wrath Of Mother Earth",

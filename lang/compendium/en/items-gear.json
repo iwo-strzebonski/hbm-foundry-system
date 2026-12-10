@@ -21,10 +21,6 @@
       "name": "Golemancy Tools",
       "description": "<p>Zestaw dłut, szpachelek, noży oraz młoteczków, które służą do tworzenia golemów.</p>"
     },
-    "Miecz świetlny": {
-      "name": "Lightsaber",
-      "description": "<p>Miecze świetlne są konstruowane w różny sposób (mowa tutaj o \"cywilnych\" mieczach). Część z nich nadaje się do pojedynków!</p>"
-    },
     "Artefakt skupiający magię": {
       "name": "Magic Focus Artifact",
       "description": "<p>Rasy mniej utalentowane magicznie, zwłaszcza ludzie, korzystają z różnych przedmiotów, które ułatwiają skupianie magii, od różdżek, przez laski do kamieni. Otrzymujesz dodatkową kość przy rzutach na Zdolności Magiczne</p>"
