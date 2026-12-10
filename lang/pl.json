@@ -3,6 +3,13 @@
     "system": {
       "name": "Homebrew Magic: RPG v3"
     },
+    "settings": {
+      "incompetencePenalty": { "name": "Nieudane nadczarowanie: Kara za Nieudolność", "hint": "Co się dzieje po nieudanym teście nadczarowania: rzut na Karę za Nieudolność od razu, przycisk na czacie dla MG albo pominięcie.", "auto": "Rzucaj automatycznie", "prompt": "Zapytaj MG (przycisk na czacie)", "off": "Nigdy" },
+      "manaExhaustion": { "name": "Pożyczona mana: Wyczerpanie Many", "hint": "Co się dzieje, gdy czarujący pożycza manę z jutra: rzut na Wyczerpanie Many od razu, przycisk na czacie dla MG albo pominięcie.", "auto": "Rzucaj automatycznie", "prompt": "Zapytaj MG (przycisk na czacie)", "off": "Nigdy" },
+      "playersCanBypassCastRules": { "name": "Gracze mogą pomijać zasady rzucania", "hint": "Pokazuj graczom w oknie rzucania pola „pomiń ostrzeżenie o superczarze / blokadę poza walką”. Gdy wyłączone, widzi je tylko MG." },
+      "maxBreathers": { "name": "Odetchnięcia między Długimi Odpoczynkami", "hint": "Ile Odetchnięć postać może wziąć między dwoma Długimi Odpoczynkami (domyślnie 2)." },
+      "whisperTableRolls": { "name": "Rzuty na tabele szeptem do MG", "hint": "Makra Dary Otchłani, Kara Mistrza Losu i Kara za Nieudolność wysyłają wynik prywatnie do MG zamiast publicznie." }
+    },
     "actor": {
       "character": "Postać",
       "npc": "BN / Stwór"
@@ -390,6 +397,8 @@
       "talentHint": "Dopasowane po nazwie umiejętności w opisie talentu. Bonusowe kości dodaj w polu Modyfikator."
     },
     "spellCast": {
+      "penaltyPromptIncompetence": "Rzuć Karę za Nieudolność ({n}k6)",
+      "penaltyPromptExhaustion": "Rzuć Wyczerpanie Many ({n}k6)",
       "title": "Rzucanie zaklęcia",
       "manaSpent": "Wydana mana",
       "cannotBeUnraveled": "Nie da się rozpleść",

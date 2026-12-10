@@ -22,6 +22,8 @@ import type { ValidationResult } from './spell-validation';
 import { rollSpellDamage } from './spell-damage';
 import { registerSpellTriggers } from './spell-triggers';
 import { CONDITIONS } from './conditions';
+import { getSetting } from '../settings';
+import type { PenaltyMode } from '../settings';
 
 export interface CastableActor {
   id: string;
@@ -271,7 +273,9 @@ async function castStandard(actor: CastableActor, spell: SpellLike, opts: CastOp
     updates['system.attributes.zeal.value'] = a.zeal.value - 1;
   }
   await actor.update(updates);
-  if (borrowed > 0) await rollManaExhaustion(actor, exhaustionDice(a.manaBorrowed ?? 0, borrowed));
+  if (borrowed > 0) {
+    await handlePenalty(getSetting('manaExhaustion'), actor, { kind: 'exhaustion', n: exhaustionDice(a.manaBorrowed ?? 0, borrowed) });
+  }
 
   const magicDice = typeof a.magic.dicePool === 'number'
     ? a.magic.dicePool
@@ -309,10 +313,35 @@ async function castStandard(actor: CastableActor, spell: SpellLike, opts: CastOp
     await recordRoll(rolls, overcastRoll, overcastFlavor);
     // Failure → Kara za Nieudolność: N d6, N = missing Sukcesy.
     const got = Number((overcastRoll as any).ts?.successes ?? 0);
-    if (got < ySuccesses) await rollIncompetencePenalty(actor, ySuccesses - got, baseCost);
+    if (got < ySuccesses) {
+      await handlePenalty(getSetting('incompetencePenalty'), actor, { kind: 'incompetence', n: ySuccesses - got, baseCost });
+    }
   }
 
   return baseRoll;
+}
+
+/** A penalty roll the table may want to confirm or skip (see settings.ts). */
+export type PenaltyJob = { kind: 'incompetence'; n: number; baseCost: number } | { kind: 'exhaustion'; n: number };
+
+/** Roll it now (auto), whisper the GM a button (prompt) or do nothing (off). */
+async function handlePenalty(mode: PenaltyMode, actor: CastableActor, job: PenaltyJob): Promise<void> {
+  if (mode === 'off') return;
+  if (mode === 'auto') return executePenalty(actor, job);
+  const key = job.kind === 'incompetence' ? 'HBM.spellCast.penaltyPromptIncompetence' : 'HBM.spellCast.penaltyPromptExhaustion';
+  const label = game.i18n.format(key, { n: String(job.n) });
+  const base = job.kind === 'incompetence' ? `data-base-cost="${job.baseCost}"` : '';
+  await ChatMessage.create({
+    content: `<strong>${(actor as any).name}</strong>: <button type="button" class="hbm-action" data-action="hbm-penalty" data-kind="${job.kind}" data-n="${job.n}" ${base} data-actor-uuid="${(actor as any).uuid}">${label}</button>`,
+    whisper: ChatMessage.getWhisperRecipients('GM').map((u: { id: string }) => u.id),
+    speaker: ChatMessage.getSpeaker({ actor: actor as any }),
+  });
+}
+
+/** Performs the penalty roll itself; also the target of the GM's chat button. */
+export async function executePenalty(actor: CastableActor, job: PenaltyJob): Promise<void> {
+  if (job.kind === 'incompetence') await rollIncompetencePenalty(actor, job.n, job.baseCost);
+  else await rollManaExhaustion(actor, job.n);
 }
 
 /** Wyczerpanie Many: roll N d6 and post the tier (tiers in Wyczerpanie Many.md). */

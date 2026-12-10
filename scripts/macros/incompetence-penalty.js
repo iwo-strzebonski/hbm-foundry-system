@@ -48,6 +48,8 @@ const TABLE = [
 const render = (header, lead, text) =>
     `<div class="hbm-table-roll"><h3 style="margin:0 0 .25rem">${header}</h3>${lead ? `<p style="margin:0 0 .25rem"><strong>${lead}</strong></p>` : ''}<p style="margin:0">${text}</p></div>`;
 
+// Setting "Whisper table rolls to the GM" (Game Settings) forces a GM-only roll.
+const rollMode = game.settings.get('hbm-rpg-v3', 'whisperTableRolls') ? 'gmroll' : game.settings.get('core', 'rollMode');
 const dice = await foundry.applications.api.DialogV2.prompt({
     window: { title: "Kara za Nieudolność" },
     content: `<div class="form-group"><label>Ile Sukcesów zabrakło (liczba kości k6):</label><input type="number" name="dice" value="1" min="1" max="30"/></div>`,
@@ -63,4 +65,4 @@ const row = TABLE.find((r) => roll.total >= r.min && roll.total <= r.max) ?? TAB
 await roll.toMessage({
     flavor: render("Kara za Nieudolność", `${row.title} (suma ${roll.total} z ${dice}k6)`, row.text),
     speaker: ChatMessage.getSpeaker(),
-});
+}, { rollMode });

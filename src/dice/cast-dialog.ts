@@ -13,6 +13,7 @@
 
 import type { CastOptions } from '../logic/spell-cast';
 import { formDialog } from './form-dialog';
+import { getSetting } from '../settings';
 
 interface SpellForDialog {
   name: string;
@@ -47,8 +48,10 @@ export async function askCastOptions(spell: SpellForDialog, actor: ActorForDialo
   const baseZeal = mode === 'sacred' ? 1 : 0;
 
   const showHekate = mode === 'sacred' && (spell.system.components?.symbols?.length ?? 0) > 0;
-  const showSuper = !!spell.system.isSuperspell;
-  const showNonCombat = !!spell.system.nonCombatOnly;
+  // Rule overrides are for the GM, unless the table lets players use them too.
+  const canBypass = !!game.user?.isGM || getSetting('playersCanBypassCastRules');
+  const showSuper = canBypass && !!spell.system.isSuperspell;
+  const showNonCombat = canBypass && !!spell.system.nonCombatOnly;
   const showGroup = !!spell.system.requiresGroupCast;
 
   const fields: string[] = [];

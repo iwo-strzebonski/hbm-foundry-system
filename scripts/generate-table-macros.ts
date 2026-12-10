@@ -83,6 +83,8 @@ const render = (header, lead, text) =>
 function d100Macro(title: string, source: string, rows: Row[]): string {
   return `${HEADER(title, source)}const TABLE = ${JSON.stringify(rows, null, 2)};
 ${RENDER}
+// Setting "Whisper table rolls to the GM" (Game Settings) forces a GM-only roll.
+const rollMode = game.settings.get('hbm-rpg-v3', 'whisperTableRolls') ? 'gmroll' : game.settings.get('core', 'rollMode');
 const roll = await new Roll('1d100').evaluate();
 const row = TABLE.find((r) => roll.total >= r.min && roll.total <= r.max);
 const shown = roll.total === 100 ? '00' : String(roll.total).padStart(2, '0');
@@ -90,13 +92,15 @@ if (!row) return ui.notifications.error(\`${title}: brak wiersza dla wyniku \${r
 await roll.toMessage({
     flavor: render(${JSON.stringify(title)}, \`Wynik \${shown}\`, row.text),
     speaker: ChatMessage.getSpeaker(),
-});
+}, { rollMode });
 `;
 }
 
 function sumMacro(title: string, source: string, rows: Row[]): string {
   return `${HEADER(title, source)}const TABLE = ${JSON.stringify(rows, null, 2)};
 ${RENDER}
+// Setting "Whisper table rolls to the GM" (Game Settings) forces a GM-only roll.
+const rollMode = game.settings.get('hbm-rpg-v3', 'whisperTableRolls') ? 'gmroll' : game.settings.get('core', 'rollMode');
 const dice = await foundry.applications.api.DialogV2.prompt({
     window: { title: ${JSON.stringify(title)} },
     content: \`<div class="form-group"><label>Ile Sukcesów zabrakło (liczba kości k6):</label><input type="number" name="dice" value="1" min="1" max="30"/></div>\`,
@@ -112,7 +116,7 @@ const row = TABLE.find((r) => roll.total >= r.min && roll.total <= r.max) ?? TAB
 await roll.toMessage({
     flavor: render(${JSON.stringify(title)}, \`\${row.title} (suma \${roll.total} z \${dice}k6)\`, row.text),
     speaker: ChatMessage.getSpeaker(),
-});
+}, { rollMode });
 `;
 }
 

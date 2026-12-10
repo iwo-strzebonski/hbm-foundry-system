@@ -24,6 +24,7 @@ import { HbmItemSheet } from './sheets/item-sheet';
 import { registerHbmConditions } from './logic/conditions';
 import { registerCombatHooks } from './logic/combat';
 import { registerMigrationSettings, runPendingMigrations } from './migrations';
+import { registerSystemSettings } from './settings';
 import { registerTriggerHooks } from './logic/spell-triggers';
 import { registerChatCardHooks } from './logic/chat-cards';
 import { castSpell } from './logic/spell-cast';
@@ -91,6 +92,7 @@ Hooks.once('init', () => {
 
   registerHbmConditions();
   registerMigrationSettings();
+  registerSystemSettings();
 
   // Preload Handlebars partials so the first render is synchronous.
   (foundry.applications.handlebars as any).loadTemplates([

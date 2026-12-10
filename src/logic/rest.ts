@@ -23,7 +23,7 @@
 
 import type { CastableActor } from './spell-cast';
 import { CONDITIONS } from './conditions';
-import { MAX_BREATHERS_BETWEEN_LONG_RESTS } from './rules';
+import { getSetting } from '../settings';
 
 export type RestKind = 'breather' | 'short' | 'long';
 
@@ -57,7 +57,7 @@ export interface RestResult {
 
 export async function rest(actor: CastableActor, kind: RestKind): Promise<RestResult> {
   const a = actor.system.attributes as any;
-  if (kind === 'breather' && (a.breathersTaken ?? 0) >= MAX_BREATHERS_BETWEEN_LONG_RESTS) {
+  if (kind === 'breather' && (a.breathersTaken ?? 0) >= getSetting('maxBreathers')) {
     return {
       kind, hpRestored: 0, manaRestored: 0, zealRestored: 0, bloodRestored: 0,
       toleranceRecovered: 0, effectsCleared: 0, blocked: true,

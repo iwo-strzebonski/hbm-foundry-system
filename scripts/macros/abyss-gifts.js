@@ -61,6 +61,8 @@ const TABLE = [
 const render = (header, lead, text) =>
     `<div class="hbm-table-roll"><h3 style="margin:0 0 .25rem">${header}</h3>${lead ? `<p style="margin:0 0 .25rem"><strong>${lead}</strong></p>` : ''}<p style="margin:0">${text}</p></div>`;
 
+// Setting "Whisper table rolls to the GM" (Game Settings) forces a GM-only roll.
+const rollMode = game.settings.get('hbm-rpg-v3', 'whisperTableRolls') ? 'gmroll' : game.settings.get('core', 'rollMode');
 const roll = await new Roll('1d100').evaluate();
 const row = TABLE.find((r) => roll.total >= r.min && roll.total <= r.max);
 const shown = roll.total === 100 ? '00' : String(roll.total).padStart(2, '0');
@@ -68,4 +70,4 @@ if (!row) return ui.notifications.error(`Dary Otchłani: brak wiersza dla wyniku
 await roll.toMessage({
     flavor: render("Dary Otchłani", `Wynik ${shown}`, row.text),
     speaker: ChatMessage.getSpeaker(),
-});
+}, { rollMode });
