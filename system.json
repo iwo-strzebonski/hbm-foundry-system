@@ -439,6 +439,6 @@
   "primaryTokenAttribute": "attributes.health",
   "secondaryTokenAttribute": "attributes.mana",
   "license": "LICENSE.txt",
-  "url": "https://github.com/iwo-strzebonski/hbm-books",
+  "url": "https://git.octoturge.com/octoturge/homebrew-magic-rpg",
   "background": "systems/hbm-rpg-v3/assets/background.webp"
 }
