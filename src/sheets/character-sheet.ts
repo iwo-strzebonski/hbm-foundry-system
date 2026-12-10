@@ -7,6 +7,7 @@ import { rollSkill, rollAttribute, rollInitiative } from '../dice/macros';
 import { castSpell } from '../logic/spell-cast';
 import { askRollParams } from '../dice/roll-dialog';
 import { promptAndRollSkill } from '../dice/skill-roll';
+import { getAttributeValue } from '../dice/macros';
 import { askCastOptions } from '../dice/cast-dialog';
 import { askApplyDamage } from '../dice/damage-dialog';
 import { applyDamage } from '../logic/damage';
@@ -108,6 +109,9 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         value: attrObj?.value ?? 0,
         actual: actualVal,
         actualLabel,
+        dicePool: key === 'magic'
+          ? (attrObj?.dicePool ?? getMagicPowerEntry(actualVal).dicePool)
+          : (attrObj?.value ?? 0),
         label: game.i18n.localize(`HBM.attributes.${key}`)
       };
     });
@@ -116,6 +120,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       key,
       attr: sys.skills?.[key]?.defaultAttribute ?? SKILLS[key] ?? 'mind',
       attrLabel: game.i18n.localize(`HBM.attributes.${sys.skills?.[key]?.defaultAttribute ?? SKILLS[key] ?? 'mind'}`),
+      total: getAttributeValue(actor as any, (sys.skills?.[key]?.defaultAttribute ?? SKILLS[key] ?? 'mind') as AttributeKey) + (sys.skills?.[key]?.value ?? 0),
       value: sys.skills?.[key]?.value ?? 0,
       label: game.i18n.localize(`HBM.skills.${key}`)
     }));

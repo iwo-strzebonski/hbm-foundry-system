@@ -49,6 +49,8 @@
       "magic": "Magic",
       "magicAbbr": "MAG",
       "actual": "Actual",
+      "dice": "Dice",
+      "diceHint": "Number of dice rolled for this attribute (from Magic power)",
       "actualMagicHint": "Actual magic level including talents and modifiers."
     },
     "resources": {

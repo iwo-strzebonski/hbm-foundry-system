@@ -72,6 +72,7 @@
                         style="font-size: 0.75rem; margin-top: 0.15rem; color: #a03030; font-weight: bold;">
                         ({{localize 'HBM.attributes.actual'}}: {{attr.actualLabel}})
                     </span>
+                    <span class="attr-dice" title="{{localize 'HBM.attributes.diceHint'}}">{{localize 'HBM.attributes.dice'}}: <strong>{{attr.dicePool}}</strong></span>
                     {{else}}
                     <input type="number" name="system.attributes.{{attr.key}}.value" value="{{attr.value}}" min="1"
                         max="9" />
@@ -249,6 +250,7 @@
                 <div class="skill" data-attr="{{sk.attr}}">
                     <span class="skill-name" title="{{sk.attrLabel}}">{{sk.label}}</span>
                     <input type="number" name="system.skills.{{sk.key}}.value" value="{{sk.value}}" min="0" max="8" />
+                    <span class="skill-total" title="{{sk.attrLabel}} + {{localize 'HBM.ui.tabs.skills'}}">{{sk.total}}</span>
                     <button type="button" class="roll-btn" data-action="rollSkill" data-skill="{{sk.key}}"
                         title="{{localize 'HBM.roll.roll'}}">⚂</button>
                 </div>

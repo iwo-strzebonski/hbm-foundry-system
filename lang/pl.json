@@ -49,6 +49,8 @@
       "magic": "Magia",
       "magicAbbr": "MAG",
       "actual": "Rzeczywista",
+      "dice": "Kości",
+      "diceHint": "Liczba kości rzucanych dla tego atrybutu (z mocy magii)",
       "actualMagicHint": "Rzeczywisty poziom magii z uwzględnieniem talentów i modyfikatorów."
     },
     "resources": {

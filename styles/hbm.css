@@ -331,7 +331,7 @@
 
 .hbm .skill {
   display: grid;
-  grid-template-columns: 1fr 2.5rem auto;
+  grid-template-columns: 1fr 2.5rem 2rem auto;
   align-items: center;
   gap: 0.25rem;
   padding: 0.2rem 0.25rem;
@@ -350,6 +350,15 @@
   border: none;
   border-bottom: 1px solid var(--hbm-border);
   background: transparent;
+}
+
+.hbm .skill .skill-total {
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--attr-color);
+  border-radius: var(--hbm-radius);
+  background: var(--hbm-card-bg);
 }
 
 /* ── Item lists (spells, inventory) ─────────────────────────────────────── */
@@ -1038,6 +1047,12 @@
 }
 
 
+
+/* Magic attribute: dice-pool readout */
+.hbm .attribute .attr-dice {
+  font-size: 0.8rem;
+  color: var(--hbm-magic-color);
+}
 
 /* ── NPC attribute colour coding (beats the .npc shorthand border) ──────── */
 .hbm.npc .attributes-grid .attribute { border-top-width: 3px; }
