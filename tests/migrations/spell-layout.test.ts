@@ -31,4 +31,16 @@ describe('migrateSpellSource', () => {
     };
     expect(migrateSpellSource(structuredClone(src))).toEqual(src);
   });
+
+  it('flattens object values in text fields instead of leaving [object Object]', () => {
+    const out = migrateSpellSource({
+      range: { kind: 'special', text: { text: 'Nośnik' }, unit: { value: 5 } },
+      target: { description: '1 cel' },
+      duration: { value: 2, unit: 'rundy' },
+    });
+    expect(out.range.text).toBe('Nośnik');
+    expect(out.range.unit).toBe('5');
+    expect(out.target).toBe('1 cel');
+    expect(out.duration).toBe('2 rundy');
+  });
 });

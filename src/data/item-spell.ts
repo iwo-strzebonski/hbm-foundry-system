@@ -28,6 +28,16 @@ export const RANGE_KINDS = ['self', 'touch', 'distance', 'special'] as const;
  *   overcastOptions[].description / manaPerStep -> text / cost
  *   areaOfEffect: null       -> default point AoE
  */
+/** Best-effort plain text for a value that should have been a string. */
+function textOf(v: unknown): string {
+  if (v == null) return '';
+  if (typeof v !== 'object') return String(v);
+  const o = v as Record<string, unknown>;
+  for (const k of ['text', 'description', 'label', 'name']) if (typeof o[k] === 'string') return o[k] as string;
+  if (o.value != null && typeof o.value !== 'object') return `${o.value}${typeof o.unit === 'string' ? ' ' + o.unit : ''}`;
+  return '';
+}
+
 export function migrateSpellSource(source: Record<string, any>): Record<string, any> {
   if (typeof source.range === 'string') {
     const text = source.range.trim();
@@ -46,6 +56,14 @@ export function migrateSpellSource(source: Record<string, any>): Record<string, 
     if (source.range.value == null) delete source.range.value;
     if (source.range.unit == null) delete source.range.unit;
     if (source.range.text == null) delete source.range.text;
+    // Older data sometimes holds objects where the schema wants text; flatten them so the sheet
+    // does not print "[object Object]" (and the string fields validate).
+    for (const k of ['text', 'unit'] as const) {
+      if (source.range[k] !== undefined && typeof source.range[k] !== 'string') source.range[k] = textOf(source.range[k]);
+    }
+  }
+  for (const k of ['target', 'duration'] as const) {
+    if (source[k] !== undefined && typeof source[k] !== 'string') source[k] = textOf(source[k]);
   }
   if ('targets' in source) {
     if (!source.target && typeof source.targets === 'string') source.target = source.targets;
